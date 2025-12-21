@@ -3,6 +3,7 @@ package mcp;
 import java.util.List;
 import java.util.UUID;
 
+import constants.McpResources;
 import entities.Todo;
 import io.quarkiverse.mcp.server.CompleteResourceTemplate;
 import io.quarkiverse.mcp.server.Resource;
@@ -19,7 +20,7 @@ public class TodosMcpResources {
   private TodoService service;
 
   @Resource(
-    name = "get-todos", 
+    name = McpResources.GET_TODOS, 
     uri = "poc:///todos",
     title = "Get all todos",
     description = "Returns all todos registered from an user",
@@ -29,7 +30,7 @@ public class TodosMcpResources {
   } 
 
   @ResourceTemplate(
-    name = "get-todo-by-id",
+    name = McpResources.GET_TODO_BY_ID,
     uriTemplate = "poc:///todos/{id}",
     title = "Get a todo by ID",
     description = "Gets a todo searching by its id",
