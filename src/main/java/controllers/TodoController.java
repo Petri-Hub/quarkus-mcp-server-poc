@@ -7,6 +7,7 @@ import dtos.CreateTodoDTO;
 import dtos.UpdateTodoDTO;
 import entities.Todo;
 import jakarta.inject.Inject;
+import jakarta.transaction.Transactional;
 import jakarta.validation.Valid;
 import jakarta.ws.rs.DELETE;
 import jakarta.ws.rs.GET;
@@ -43,6 +44,7 @@ public class TodoController {
   }
 
   @POST
+  @Transactional
   public Response createTodo(@Valid CreateTodoDTO dto){
     service.createTodo(dto);
 
@@ -53,6 +55,7 @@ public class TodoController {
 
   @PATCH
   @Path("/{id}")
+  @Transactional
   public Response updateTodo(@PathParam("id") UUID id, UpdateTodoDTO dto){
     service.updateTodo(id, dto);
 
@@ -63,6 +66,7 @@ public class TodoController {
 
   @DELETE
   @Path("/{id}")
+  @Transactional
   public Response deleteTodo(@PathParam("id") UUID id){
     service.deleteTodo(id);
 
