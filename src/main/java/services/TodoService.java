@@ -25,15 +25,17 @@ public class TodoService {
     return repository.findById(id);
   }
 
-  public void createTodo(CreateTodoDTO dto){
+  public Todo createTodo(CreateTodoDTO dto){
     Todo todo = Todo.builder()
       .task(dto.getTask())
       .build();
 
     repository.persist(todo);
+
+    return todo;
   }
 
-  public void updateTodo(UUID id, UpdateTodoDTO dto){
+  public Todo updateTodo(UUID id, UpdateTodoDTO dto){
     Todo todo = repository
       .findByIdOptional(id)
       .orElseThrow(() -> new RuntimeException("Todo not found"));
@@ -43,6 +45,8 @@ public class TodoService {
     }
 
     repository.persist(todo);
+
+    return todo;
   }
 
   public void deleteTodo(UUID id){

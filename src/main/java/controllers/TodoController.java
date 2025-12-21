@@ -46,10 +46,10 @@ public class TodoController {
   @POST
   @Transactional
   public Response createTodo(@Valid CreateTodoDTO dto){
-    service.createTodo(dto);
+    Todo todo = service.createTodo(dto);
 
     return Response
-      .ok()
+      .ok(todo)
       .build();
   }
 
@@ -57,10 +57,10 @@ public class TodoController {
   @Path("/{id}")
   @Transactional
   public Response updateTodo(@PathParam("id") UUID id, UpdateTodoDTO dto){
-    service.updateTodo(id, dto);
+    Todo todo = service.updateTodo(id, dto);
 
     return Response
-      .ok()
+      .ok(todo)
       .build();
   }
 
@@ -71,7 +71,7 @@ public class TodoController {
     service.deleteTodo(id);
 
     return Response
-      .ok()
+      .noContent()
       .build();
   }
 }
