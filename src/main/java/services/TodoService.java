@@ -10,6 +10,7 @@ import java.util.UUID;
 import dtos.CreateTodoDTO;
 import dtos.UpdateTodoDTO;
 import entities.Todo;
+import exceptions.TodoNotFoundException;
 
 @ApplicationScoped
 public class TodoService {
@@ -22,7 +23,9 @@ public class TodoService {
   }
 
   public Todo getTodoById(UUID id){
-    return repository.findById(id);
+    return repository
+      .findByIdOptional(id)
+      .orElseThrow(TodoNotFoundException::new);
   }
 
   public Todo createTodo(CreateTodoDTO dto){
@@ -38,7 +41,7 @@ public class TodoService {
   public Todo updateTodo(UUID id, UpdateTodoDTO dto){
     Todo todo = repository
       .findByIdOptional(id)
-      .orElseThrow(() -> new RuntimeException("Todo not found"));
+      .orElseThrow(TodoNotFoundException::new);
 
     if(dto.getTask() != null){
       todo.setTask(dto.getTask());

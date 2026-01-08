@@ -5,11 +5,12 @@ import java.util.UUID;
 import constants.McpTools;
 import dtos.CreateTodoDTO;
 import dtos.UpdateTodoDTO;
-import entities.Todo;
+import exceptions.TodoNotFoundException;
 import io.quarkiverse.mcp.server.Elicitation;
 import io.quarkiverse.mcp.server.ElicitationResponse;
 import io.quarkiverse.mcp.server.Tool;
 import io.quarkiverse.mcp.server.ToolResponse;
+import io.quarkiverse.mcp.server.WrapBusinessError;
 import io.quarkiverse.mcp.server.ElicitationRequest.BooleanSchema;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
@@ -33,17 +34,19 @@ public class TodoMcpTools {
     title = "Creates a todo task", 
     description = "Creates a todo task and saves it persistently", 
     structuredContent = true)
-  public Todo createTodo(@Valid CreateTodoDTO dto){
-    return service.createTodo(dto);    
+  public ToolResponse createTodo(@Valid CreateTodoDTO dto){
+    return ToolResponse.structuredSuccess(service.createTodo(dto));    
   }
 
   @Transactional
   @Tool(
     name = McpTools.UPDATE_TODO, 
     title = "Updates a todo task", 
-    description = "Updates a todo task and saves it persistently", structuredContent = true)
-  public Todo updateTodo(@NotNull UUID id, @Valid UpdateTodoDTO dto){
-    return service.updateTodo(id, dto);    
+    description = "Updates a todo task and saves it persistently", 
+    structuredContent = true)
+  @WrapBusinessError(value = TodoNotFoundException.class)
+  public ToolResponse updateTodo(@NotNull String id, @Valid UpdateTodoDTO dto){
+    return ToolResponse.structuredSuccess(service.updateTodo(UUID.fromString(id), dto));    
   }
 
   @Transactional
